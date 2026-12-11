@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EKS Cluster Diagram</title>
+<style>
+  body { background: #0d1117; color: #c9d1d9; font-family: system-ui, sans-serif; margin: 0; padding: 24px; display: flex; justify-content: center; }
+  .col { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .row { display: flex; gap: 12px; align-items: center; justify-content: center; }
+  .box { background: #161b22; border: 1.5px solid #30363d; border-radius: 10px; padding: 10px 16px; font-size: 12px; text-align: center; color: #c9d1d9; }
+  .label { font-size: 10px; color: #8b949e; margin-top: 3px; }
+  .title { font-size: 10px; font-weight: 700; color: #58a6ff; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+  .region { border: 1.5px dashed #30363d; border-radius: 14px; padding: 14px 18px; }
+  .vpc { border: 1.5px solid #58a6ff; border-radius: 12px; padding: 14px 18px; }
+  .ng { background: #0d1117; border: 1.5px solid #30363d; border-radius: 10px; padding: 12px 14px; }
+  .node { background: #161b22; border: 1px solid #3fb950; border-radius: 8px; padding: 7px 12px; font-size: 11px; color: #c9d1d9; text-align: center; }
+  .pod { background: #1f2937; border: 1px solid #58a6ff; border-radius: 6px; padding: 4px 10px; font-size: 10px; color: #c9d1d9; }
+  .arrow { color: #8b949e; font-size: 18px; line-height: 1; }
+</style>
+</head>
+<body>
+<div class="col">
+
+  <div class="box">🌐 Internet<div class="label">Browser / curl</div></div>
+  <div class="arrow">↓</div>
+
+  <div class="region">
+    <div class="title">AWS ap-southeast-2</div>
+    <div class="col" style="gap:12px">
+
+      <div class="box" style="border-color:#58a6ff">⚖️ Elastic Load Balancer<div class="label">port 80 → pod :3000</div></div>
+      <div class="arrow">↓</div>
+
+      <div class="vpc">
+        <div class="title">VPC · 192.168.0.0/16</div>
+        <div class="col" style="gap:12px">
+
+          <div class="box" style="border-color:#79c0ff">☸️ EKS Control Plane<div class="label">hello-world-cluster · k8s 1.37</div></div>
+          <div class="arrow">↓</div>
+
+          <div class="ng">
+            <div class="title">Managed Node Group · workers</div>
+            <div class="row" style="gap:16px;margin-top:6px">
+              <div class="col" style="gap:6px">
+                <div class="node">🖥 t3.small<div class="label">AZ ap-southeast-2b</div></div>
+                <div class="pod">📦 hello-world pod</div>
+              </div>
+              <div class="col" style="gap:6px">
+                <div class="node">🖥 t3.small<div class="label">AZ ap-southeast-2a</div></div>
+                <div class="pod">📦 hello-world pod</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arrow">↑</div>
+          <div class="box" style="font-size:11px">🗂 ECR · hello-world:latest<div class="label">812132984730.dkr.ecr.ap-southeast-2.amazonaws.com</div></div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
